@@ -13,6 +13,7 @@ projects/*/visuals/
 *.mp4
 *.mov
 *.srt
+!projects/*/subtitles.srt
 *.ass
 *.tmp
 

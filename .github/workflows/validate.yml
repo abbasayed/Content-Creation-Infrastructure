@@ -1,0 +1,24 @@
+name: Validate Workspace
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Create and validate a project
+        run: |
+          python Scripts/create_project.py "مشروع اختبار" "فيديو قصير" "العربية"
+          test -f projects/مشروع-اختبار/project.yaml
+      - name: Validate pipeline entry point
+        run: python Scripts/content_pipeline.py --project projects/مشروع-اختبار

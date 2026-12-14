@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Outputs and temporary media
+projects/*/output/
+projects/*/audio/
+projects/*/visuals/
+*.wav
+*.mp3
+*.mp4
+*.mov
+*.srt
+*.ass
+*.tmp
+
+# Private configuration
+.env
+*.pem
+*.key
